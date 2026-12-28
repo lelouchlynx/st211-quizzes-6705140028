@@ -26,10 +26,16 @@ Repository containing quizzes, assignments, and weekly lab exercises for **192-2
 │   ├── solution.py
 │   └── test_solution.py
 ├── week_01/                              # Introduction to pytest
-│   └── test_first.py
+│   ├── calculator.py
+│   ├── test_calculator.py
+│   ├── test_exceptions.py
+│   ├── test_failing.py
+│   ├── test_first.py
+│   └── test_output.py
 ├── week_02/                              # Core testing principles & patterns
 │   ├── aaa_pattern/                      # Arrange-Act-Assert testing pattern
 │   │   ├── bank.py
+│   │   ├── test_bad_example.py
 │   │   └── test_bank.py
 │   ├── boundary_testing/                 # Boundary value analysis
 │   │   ├── grades.py
@@ -62,7 +68,17 @@ Repository containing quizzes, assignments, and weekly lab exercises for **192-2
 │   │   └── test_markers.py
 │   └── fixture_lab/                      # Pytest fixtures and teardown
 │       ├── bank.py
-│       └── test_after.py
+│       ├── conftest.py
+│       ├── test_after.py
+│       ├── test_before.py
+│       ├── test_db_style.py
+│       ├── test_factory.py
+│       ├── test_factory_advanced.py
+│       ├── test_scope.py
+│       ├── test_session.py
+│       ├── test_shared_a.py
+│       ├── test_shared_b.py
+│       └── test_teardown.py
 ├── week_05_06/                           # Parameterized & data-driven testing
 │   ├── README.md
 │   └── param_lab/
@@ -94,12 +110,18 @@ Repository containing quizzes, assignments, and weekly lab exercises for **192-2
 │       ├── date_utils.py
 │       ├── notifications.py
 │       ├── payment.py
+│       ├── retry.py
 │       ├── return_values.py
 │       ├── test_date_utils.py
 │       ├── test_mock_basics.py
+│       ├── test_mock_exceptions.py
+│       ├── test_mock_time.py
 │       ├── test_notifications.py
+│       ├── test_patch_method.py
 │       ├── test_payment.py
+│       ├── test_retry.py
 │       ├── test_return_values.py
+│       ├── test_side_effect_func.py
 │       ├── test_verify_calls.py
 │       ├── test_verify_payments.py
 │       ├── test_weather.py
@@ -107,7 +129,13 @@ Repository containing quizzes, assignments, and weekly lab exercises for **192-2
 └── week_08/                              # Code coverage
     ├── README.md
     └── coverage-lab/                     # Coverage analysis exercises
-        └── shipping.py
+        ├── access1.py
+        ├── shipping.py
+        ├── test_access1.py
+        ├── test_access1_complete.py
+        ├── test_access1_weak.py
+        ├── test_shipping.py
+        └── test_shipping_complete.py
 ```
 
 ---
@@ -117,10 +145,10 @@ Repository containing quizzes, assignments, and weekly lab exercises for **192-2
 ### Weekly Labs
 
 - **`week_01` — Getting Started with Pytest**
-  - First pytest test functions, assertion basics, and test discovery.
+  - First pytest test functions, assertion basics, and test discovery (`test_first.py`), calculator unit tests and AAA (`calculator.py`, `test_calculator.py`), exception testing with `pytest.raises` (`test_exceptions.py`), failure output (`test_failing.py`), and stdout capture (`test_output.py`).
 
 - **`week_02` — Test Design Principles**
-  - **AAA Pattern (`aaa_pattern/`):** Structuring tests cleanly into Arrange, Act, and Assert phases.
+  - **AAA Pattern (`aaa_pattern/`):** Structuring tests cleanly into Arrange, Act, and Assert phases, contrasting clean AAA (`test_bank.py`) against an overloaded multi-action test (`test_bad_example.py`).
   - **Boundary Testing (`boundary_testing/`):** Testing edge and boundary conditions (e.g., score thresholds for grading).
   - **Positive & Negative Testing (`positive_negative/`):** Verifying valid inputs and asserting expected exceptions on invalid inputs.
   - **Test Independence (`test_independence/`):** Ensuring tests run in isolation without depending on shared mutable state.
@@ -133,7 +161,7 @@ Repository containing quizzes, assignments, and weekly lab exercises for **192-2
 - **`week_04` — Advanced Pytest Controls & Fixtures**
   - **Skipping & Expected Failures (`Skipping_and_expected_failures/`):** Skipping tests with `@pytest.mark.skip` / `@pytest.mark.skipif`, and handling expected failures with `@pytest.mark.xfail(strict=True)`.
   - **Custom Markers (`Using_Markers/`):** Registering and applying custom test markers (`smoke`, `slow`, `regression`) via `pytest.ini`.
-  - **Fixtures (`fixture_lab/`):** Reusable test setup and teardown management using pytest fixtures and `yield`.
+  - **Fixtures (`fixture_lab/`):** Reusable test setup and teardown covering before/after refactoring (`test_before.py`, `test_after.py`), `yield` teardown (`test_teardown.py`, `test_db_style.py`), fixture scopes (`test_scope.py`, `test_session.py`), factory fixtures (`test_factory.py`, `test_factory_advanced.py`), and shared `conftest.py` fixtures (`test_shared_a.py`, `test_shared_b.py`).
 
 - **`week_05_06` — Parameterized & Data-Driven Testing**
   - **Parameterized Tests (`param_lab/`):** Running identical test logic across diverse input/output combinations using `@pytest.mark.parametrize`.
@@ -143,10 +171,10 @@ Repository containing quizzes, assignments, and weekly lab exercises for **192-2
 
 - **`week_07` — Mocking & Test Doubles**
   - **Mock Exercises (`Mock_Exercises/`):** Lab worksheet (`Lab_Mock_Objects.pdf`) and introductory `Mock` exercise covering `return_value` and `side_effect`.
-  - **Mocking Lab (`mock_lab/`):** Creating `Mock()` objects, dependency injection (`OrderProcessor`), sequential `side_effect` values, patching functions via `@patch` and `with patch(...)`, and verifying calls (`assert_called()`, `assert_called_once()`, `assert_called_once_with()`).
+  - **Mocking Lab (`mock_lab/`):** Creating `Mock()` objects, dependency injection (`OrderProcessor`), sequential `side_effect` values, `side_effect` exceptions/retries/callables (`test_mock_exceptions.py`, `retry.py`, `test_retry.py`, `test_side_effect_func.py`), patching functions via `@patch` and `with patch(...)`, `patch.object(...)` (`test_patch_method.py`), mocking `time.time` (`test_mock_time.py`), and verifying calls (`assert_called()`, `assert_called_once()`, `assert_called_once_with()`, `call_count`).
 
 - **`week_08` — Code Coverage**
-  - **Coverage Lab (`coverage-lab/`):** Shipping cost and free-shipping eligibility module (`shipping.py`) for measuring statement and branch coverage across conditional logic.
+  - **Coverage Lab (`coverage-lab/`):** Shipping cost and free-shipping eligibility (`shipping.py`) and access control (`access1.py`) along with their initial, weak, and complete test suites for statement vs. branch coverage analysis.
 
 ### Quizzes & Group Projects
 
