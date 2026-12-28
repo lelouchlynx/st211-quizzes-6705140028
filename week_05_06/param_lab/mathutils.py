@@ -6,5 +6,5 @@ def factorial(n):
         raise ValueError("Negative not allowed")
     result = 1 
     for i in range(2, n + 1):
-        result *= 1
+        result *= i
     return result
