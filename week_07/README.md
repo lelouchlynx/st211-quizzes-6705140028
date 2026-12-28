@@ -16,12 +16,18 @@ week_07/
     ├── date_utils.py                     # Year and report-name helper functions
     ├── notifications.py                  # Email notification helpers (smtplib)
     ├── payment.py                        # PaymentGateway and OrderProcessor classes
+    ├── retry.py                          # Retry helper (charge_with_retry) handling ConnectionError
     ├── return_values.py                  # UserService database lookup helper
     ├── test_date_utils.py                # Patching functions with @patch decorator
     ├── test_mock_basics.py               # Mock return values, arbitrary calls, and attributes
+    ├── test_mock_exceptions.py           # Raising exceptions from mocks with side_effect
+    ├── test_mock_time.py                 # Patching time.time for deterministic timestamps
     ├── test_notifications.py             # Patching external calls using context managers
+    ├── test_patch_method.py              # Patching a class method with patch.object(...)
     ├── test_payment.py                   # Dependency injection with Mock()
+    ├── test_retry.py                     # Mixing exceptions and return values in side_effect with call_count
     ├── test_return_values.py             # Using return_value and side_effect sequences
+    ├── test_side_effect_func.py          # Dynamic mock behavior using callable side_effect
     ├── test_verify_calls.py              # Verifying calls with assert_called / assert_called_once
     ├── test_verify_payments.py           # Verifying call arguments with assert_called_once_with
     ├── test_weather.py                   # Patching weather.get_temperature with @patch
@@ -38,11 +44,11 @@ week_07/
 2. **Dependency Injection (`payment.py`, `test_payment.py`)**
    - Passing a `Mock()` collaborator into `OrderProcessor` instead of invoking a real `PaymentGateway`.
 
-3. **Controlling Responses (`return_values.py`, `test_return_values.py`)**
-   - Configuring fixed outputs with `return_value` and sequential outputs across calls with `side_effect=[...]`.
+3. **Controlling Responses (`return_values.py`, `test_return_values.py`, `test_mock_exceptions.py`, `retry.py`, `test_retry.py`, `test_side_effect_func.py`)**
+   - Configuring fixed outputs with `return_value`, sequential outputs across calls with `side_effect=[...]`, raising exceptions, retry handling with `call_count`, and dynamic behavior using callable `side_effect`.
 
-4. **Patching Dependencies (`notifications.py`, `date_utils.py`, `weather.py`)**
-   - Temporarily replacing imported or module-level dependencies using `with patch(...)` context managers and `@patch(...)` decorators.
+4. **Patching Dependencies (`notifications.py`, `date_utils.py`, `weather.py`, `test_patch_method.py`, `test_mock_time.py`)**
+   - Temporarily replacing imported or module-level dependencies using `with patch(...)` context managers, `@patch(...)` decorators, `patch.object(...)` on class methods, and `patch("time.time", ...)` for deterministic timestamps.
 
 5. **Verifying Interactions (`test_verify_calls.py`, `test_verify_payments.py`)**
    - Asserting how mocked dependencies were called using `assert_called()`, `assert_called_once()`, and `assert_called_once_with(...)`.
